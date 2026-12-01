@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legacy of Gold | Sitio en Construcción</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --yang-bg: #061526;
+            --yang-glow: #00f2fe;
+            --gold-accent: #ffb703;
+            --text-light: #f8fafc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: radial-gradient(circle at 70% 30%, #0c2b4e 0%, #030b14 75%);
+            background-color: #030b14;
+            color: var(--text-light);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .bg-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .maintenance-card {
+            position: relative;
+            z-index: 10;
+            max-width: 480px;
+            width: 100%;
+            text-align: center;
+            padding: 36px 26px;
+            border-radius: 20px;
+            background: rgba(6, 21, 38, 0.55);
+            border: 1px solid rgba(0, 242, 254, 0.25);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 30px rgba(0, 242, 254, 0.12);
+        }
+
+        .badge-yang {
+            display: inline-block;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            padding: 5px 14px;
+            border-radius: 20px;
+            margin-bottom: 16px;
+            background: rgba(0, 242, 254, 0.12);
+            color: var(--yang-glow);
+            border: 1px solid rgba(0, 242, 254, 0.35);
+        }
+
+        .logo-wrapper {
+            width: 160px;
+            height: 160px;
+            margin: 0 auto 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            animation: floatLogo 4s ease-in-out infinite;
+            filter: drop-shadow(0 0 18px rgba(0, 242, 254, 0.25));
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            letter-spacing: 2px;
+            color: var(--gold-accent);
+            text-shadow: 0 0 15px rgba(255, 183, 3, 0.4);
+            margin-bottom: 8px;
+        }
+
+        .status-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.15rem;
+            letter-spacing: 1.5px;
+            color: #ffffff;
+            margin-bottom: 14px;
+        }
+
+        .status-desc {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: rgba(248, 250, 252, 0.78);
+            margin-bottom: 28px;
+        }
+
+        .actions {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .back-home-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+            color: #ffffff;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            padding: 12px 24px;
+            border-radius: 30px;
+            background: rgba(0, 242, 254, 0.12);
+            border: 1px solid rgba(0, 242, 254, 0.45);
+            transition: all 0.3s ease;
+            width: 100%;
+            max-width: 290px;
+        }
+
+        .back-home-btn i {
+            color: var(--yang-glow);
+            transition: transform 0.3s ease;
+        }
+
+        .back-home-btn:hover {
+            background: var(--yang-glow);
+            color: #030b14;
+            box-shadow: 0 6px 22px rgba(0, 242, 254, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .back-home-btn:hover i {
+            color: #030b14;
+            transform: translateX(-3px);
+        }
+
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            color: #ffffff;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            padding: 11px 22px;
+            border-radius: 30px;
+            background-color: #25d366;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 4px 18px rgba(37, 211, 102, 0.35);
+            transition: all 0.3s ease;
+            width: 100%;
+            max-width: 290px;
+        }
+
+        .whatsapp-btn:hover {
+            background-color: #20ba5a;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 22px rgba(37, 211, 102, 0.55);
+        }
+
+        @keyframes floatLogo {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @media (max-width: 600px) {
+            .maintenance-card {
+                padding: 28px 20px;
+            }
+            .logo-wrapper {
+                width: 130px;
+                height: 130px;
+            }
+            h1 {
+                font-size: 1.65rem;
+            }
+            .status-title {
+                font-size: 1rem;
+            }
+            .status-desc {
+                font-size: 0.84rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="warmCanvas" class="bg-canvas"></canvas>
+
+    <main class="maintenance-card">
+        <span class="badge-yang">EVENTOS SOCIALES & GALA</span>
+
+        <div class="logo-wrapper">
+            <img src="img/Legacy of Gold_1.png" alt="Legacy of Gold">
+        </div>
+
+        <h1>LEGACY of GOLD</h1>
+        <h2 class="status-title"><i class="fa-solid fa-gear fa-spin" style="color: #00f2fe; margin-right: 6px;"></i> Sitio Oficial en Construcción</h2>
+        <p class="status-desc">
+            Estamos preparando nuestro espacio con repertorio, galería de shows y material exclusivo para tus eventos sociales y fiestas privadas. ¡Muy pronto estará disponible!
+        </p>
+
+        <div class="actions">
+            <a href="index.html" class="back-home-btn">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Volver a la página Principal</span>
+            </a>
+
+            <a href="https://wa.me/59176482003?text=Hola%2C%20quisiera%20informaci%C3%B3n%20sobre%20Legacy%20of%20Gold" target="_blank" rel="noopener" class="whatsapp-btn">
+                <i class="fa-brands fa-whatsapp"></i>
+                <span>Consultar Disponibilidad</span>
+            </a>
+        </div>
+    </main>
+
+    <script>
+        const canvas = document.getElementById('warmCanvas');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const particles = [];
+        for (let i = 0; i < 50; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                radius: Math.random() * 2.5 + 0.8,
+                speedY: Math.random() * 0.8 + 0.3,
+                alpha: Math.random() * 0.7 + 0.2
+            });
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(0, 242, 254, ${p.alpha})`;
+                ctx.shadowBlur = 12;
+                ctx.shadowColor = '#00f2fe';
+                ctx.fill();
+                ctx.shadowBlur = 0;
+
+                p.y -= p.speedY;
+                if (p.y < -10) {
+                    p.y = canvas.height + 10;
+                    p.x = Math.random() * canvas.width;
+                }
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+    </script>
+</body>
+</html>
